@@ -1,0 +1,42 @@
+# IMPORTANT — this is a chicken-and-egg deploy:
+# 1. Deploy the backend first with CLIENT_URL left blank (or a placeholder).
+# 2. Copy the backend's live URL (e.g. https://career-buddy-backend-xxxx.onrender.com).
+# 3. Deploy the frontend with VITE_API_URL set to that backend URL.
+#    VITE_API_URL is baked into the JS bundle at BUILD time, so it must be
+#    set BEFORE the frontend's build command runs — set it in the Render
+#    dashboard first, then trigger the build/deploy.
+# 4. Copy the frontend's live URL and set the backend's CLIENT_URL to it,
+#    then manually redeploy the backend so CORS allows the frontend origin.
+# Sign-in/sign-up will fail with no useful error until both URLs are set
+# correctly on both sides.
+
+services:
+  - type: web
+    name: career-buddy-backend
+    env: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JUDGE0_API_KEY
+        sync: false
+      - key: CLIENT_URL
+        value: https://your-frontend-url.onrender.com # <- update after step 3, then redeploy
+
+  - type: web
+    name: career-buddy-frontend
+    env: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm run preview
+    envVars:
+      - key: VITE_API_URL
+        value: https://your-backend-url.onrender.com # <- update BEFORE first build (step 2)

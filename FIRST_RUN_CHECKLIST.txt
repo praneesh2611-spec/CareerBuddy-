@@ -1,0 +1,33 @@
+CAREER BUDDY! - FIRST RUN CHECKLIST
+===================================
+
+□ Have Node.js v18+ installed?
+  Download from: https://nodejs.org (LTS)
+
+□ Have Neon Postgres account created?
+  Sign up: https://console.neon.tech
+  Copy your connection string
+
+□ Have Groq API key?
+  Sign up: https://console.groq.com/keys
+  Copy your API key
+
+□ Files ready?
+  - QUICKSTART_NO_DOCKER.bat (in career-buddy folder)
+  - .env.example (in backend/ folder)
+
+□ Ready to run?
+  OPTION 1 (Easiest): Double-click QUICKSTART_NO_DOCKER.bat
+  OPTION 2 (Manual): Follow RUN_WITHOUT_DOCKER.md step-by-step
+  OPTION 3 (Docker): Run: docker compose up --build
+
+□ Servers running?
+  Terminal 1: cd backend && npm run dev
+  Terminal 2: cd frontend && npm run dev
+
+□ Open in browser?
+  http://localhost:5173
+
+□ Sign up and start interviewing!
+
+Questions? See START_HERE.md

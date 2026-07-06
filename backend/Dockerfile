@@ -1,0 +1,16 @@
+# Multi-stage build: compile, then run
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+# Production image
+FROM node:22-alpine
+
+WORKDIR /app
+COPY --from=builder /app/node_modules ./node_modules
+COPY . .
+
+EXPOSE 5000
+CMD ["node", "server.js"]
